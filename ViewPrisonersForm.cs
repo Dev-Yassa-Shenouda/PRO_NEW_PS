@@ -11,7 +11,7 @@ namespace prison_systm
     {
         public ViewPrisonersForm()
         {
-            InitializeComponent();
+           InitializeComponent();
             RefreshPrisoners();
         }
 
@@ -26,11 +26,9 @@ namespace prison_systm
                 db.Fill(dt);
                 dgvPrisoners.DataSource = dt;
                 dgvPrisoners.ClearSelection();
-
-
             }
         }
-    
+
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             if (dgvPrisoners.SelectedRows.Count == 0)
@@ -40,8 +38,8 @@ namespace prison_systm
             }
 
             string id = dgvPrisoners.SelectedRows[0].Cells["Id"].Value.ToString();
-            AddPrisonerForm frm = new AddPrisonerForm(id);
-            frm.ShowDialog();
+            AddPrisonerForm form = new AddPrisonerForm(id);
+            form.ShowDialog();
             RefreshPrisoners();
         }
 
@@ -66,6 +64,7 @@ namespace prison_systm
                 using (SqlConnection con = Database.GetConnection())
                 {
                     if (con == null) return;
+
                     SqlCommand cmd = new SqlCommand("DELETE FROM Prisoners WHERE Id=@Id", con);
                     cmd.Parameters.AddWithValue("@Id", id);
                     cmd.ExecuteNonQuery();
@@ -93,6 +92,7 @@ namespace prison_systm
             using (SqlConnection con = Database.GetConnection())
             {
                 if (con == null) return;
+
                 SqlCommand cmd = new SqlCommand("UPDATE Prisoners SET IsReleased = 1 WHERE Id=@Id", con);
                 cmd.Parameters.AddWithValue("@Id", id);
                 cmd.ExecuteNonQuery();
@@ -123,17 +123,12 @@ namespace prison_systm
 
             foreach (DataGridViewRow row in dgvPrisoners.Rows)
             {
-                if (row.Cells["Name"].Value != null &&
-                    row.Cells["Name"].Value
-                        .ToString()
-                        .ToLower()
-                        .Contains(searchText))
+                if (row.Cells["Name"].Value.ToString().ToLower().Contains(searchText))
                 {
                     foreach (DataGridViewCell cell in row.Cells)
                     {
                         cell.Style.BackColor = Color.Yellow;
                     }
-                    row.DefaultCellStyle.BackColor = Color.Yellow;
                     dgvPrisoners.FirstDisplayedScrollingRowIndex = row.Index;
                 }
             }

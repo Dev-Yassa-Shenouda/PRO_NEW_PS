@@ -8,7 +8,7 @@ namespace prison_systm
 {
     public partial class LoginForm : Form
     {
-        public LoginForm()
+        public  LoginForm()
         {
             InitializeComponent();
         }
@@ -51,7 +51,7 @@ namespace prison_systm
                                     mainForm.FormClosed += MainForm_FormClosed;
                                     mainForm.Show();
                                 }
-                                else
+                                 else
                                 {
                                     throw new Exception();
                                 }
@@ -93,19 +93,6 @@ namespace prison_systm
             {
                 this.Close();
             }
-        }
-
-
-        public void ShowLoginError()
-        {
-            MessageBox.Show(
-                   "Invalid Username or Password!",
-                   "Login Failed",
-                   MessageBoxButtons.OK,
-                   MessageBoxIcon.Error
-               );
-            txtPassword.Clear();
-            txtPassword.Focus();
         }
     }
 }

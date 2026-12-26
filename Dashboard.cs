@@ -18,10 +18,8 @@ namespace prison_systm
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Normal;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            //this.Text = "Prison System - " + Database.ServerName;
-            //dgvAttention.CellFormatting += dgvAttention_CellFormatting;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle; 
+            this.MaximizeBox = false;    
         }
  
 
@@ -44,48 +42,61 @@ namespace prison_systm
             using (SqlConnection con = Database.GetConnection())
             {
                 if (con == null) return;
+                // Current Prisoners
+                string query1 = "SELECT COUNT(*) FROM Prisoners WHERE IsReleased = 0";
 
-                SqlDataAdapter dbCurrent = new SqlDataAdapter(
-                    "SELECT * FROM Prisoners WHERE IsReleased = 0", con);
-
-                SqlDataAdapter dbReleased = new SqlDataAdapter(
-                    "SELECT * FROM Prisoners WHERE IsReleased = 1", con);
-
-
-                SqlDataAdapter dbSoon = new SqlDataAdapter(@"
-                        SELECT *
-                        FROM Prisoners WHERE IsReleased = 0 
-                        AND DATEDIFF(DAY, 
-                        GETDATE(),
-                        DATEADD(DAY, Days,
-                        DATEADD(MONTH, Months,DATEADD(YEAR, Years, StartDate)
-                        ))) BETWEEN 0 AND 30", con);
-
-                SqlDataAdapter dbOverdue = new SqlDataAdapter(@"
-                    SELECT *
-                    FROM Prisoners
-                    WHERE IsReleased = 0
-                    AND DATEDIFF(DAY, GETDATE(),
-                        DATEADD(DAY, Days,
-                        DATEADD(MONTH, Months,
-                        DATEADD(YEAR, Years, StartDate)
-                        ))) < 0", con);
+                using (SqlCommand cmd = new SqlCommand(query1, con))
+                {
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    lblTotalCount.Text = count.ToString();
+                }
 
 
-                DataTable dtCurrent = new DataTable();
-                DataTable dtReleased = new DataTable();
-                DataTable dtSoon = new DataTable();
-                DataTable dtOverdue = new DataTable();
+                // Released Prisoners
+                string query2 = "SELECT COUNT(*) FROM Prisoners WHERE IsReleased = 1";
 
-                dbCurrent.Fill(dtCurrent);
-                dbReleased.Fill(dtReleased);
-                dbSoon.Fill(dtSoon);
-                dbOverdue.Fill(dtOverdue);
+                using (SqlCommand cmd = new SqlCommand(query2, con))
+                {
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    lblReleasedCount.Text = count.ToString();
+                }
 
-                lblTotalCount.Text = dtCurrent.Rows.Count.ToString();
-                lblReleasedCount.Text = dtReleased.Rows.Count.ToString();
-                lblSoonCount.Text = dtSoon.Rows.Count.ToString();
-                lblOverdueCount.Text = dtOverdue.Rows.Count.ToString();
+
+                // Soon Prisoners
+                string query3 = @"
+                        SELECT COUNT(*)
+                        FROM Prisoners
+                        WHERE IsReleased = 0
+                        AND DATEDIFF(DAY, GETDATE(),
+                            DATEADD(DAY, Days,
+                                DATEADD(MONTH, Months,
+                                    DATEADD(YEAR, Years, StartDate)
+                            )
+                        )) BETWEEN 0 AND 30";
+
+                using (SqlCommand cmd = new SqlCommand(query3, con))
+                {
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    lblSoonCount.Text = count.ToString();
+                }
+
+
+                // Overdue Prisoners
+                string query4 = @"
+                        SELECT COUNT(*) 
+                        FROM Prisoners
+                        WHERE IsReleased = 0
+                        AND DATEDIFF(DAY, GETDATE(),
+                            DATEADD(DAY, Days,
+                                DATEADD(MONTH, Months,
+                                    DATEADD(YEAR, Years, StartDate)
+                            ))) < 0";
+
+                using (SqlCommand cmd = new SqlCommand(query4, con))
+                {
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    lblOverdueCount.Text = count.ToString();
+                }
 
             }
         }

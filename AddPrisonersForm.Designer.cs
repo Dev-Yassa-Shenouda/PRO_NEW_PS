@@ -99,7 +99,7 @@
             this.lblSentence.AutoSize = true;
             this.lblSentence.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblSentence.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.lblSentence.Location = new System.Drawing.Point(48, 260);
+            this.lblSentence.Location = new System.Drawing.Point(48, 331);
             this.lblSentence.Name = "lblSentence";
             this.lblSentence.Size = new System.Drawing.Size(144, 25);
             this.lblSentence.TabIndex = 6;
@@ -110,7 +110,7 @@
             this.lblStartDate.AutoSize = true;
             this.lblStartDate.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblStartDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.lblStartDate.Location = new System.Drawing.Point(48, 311);
+            this.lblStartDate.Location = new System.Drawing.Point(47, 268);
             this.lblStartDate.Name = "lblStartDate";
             this.lblStartDate.Size = new System.Drawing.Size(102, 25);
             this.lblStartDate.TabIndex = 9;
@@ -120,7 +120,7 @@
             // 
             this.inpStartDate.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.inpStartDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.inpStartDate.Location = new System.Drawing.Point(201, 306);
+            this.inpStartDate.Location = new System.Drawing.Point(200, 263);
             this.inpStartDate.Name = "inpStartDate";
             this.inpStartDate.Size = new System.Drawing.Size(342, 32);
             this.inpStartDate.TabIndex = 10;
@@ -158,7 +158,7 @@
             // 
             // months
             // 
-            this.months.Location = new System.Drawing.Point(354, 260);
+            this.months.Location = new System.Drawing.Point(354, 331);
             this.months.Maximum = new decimal(new int[] {
             11,
             0,
@@ -170,14 +170,14 @@
             // 
             // years
             // 
-            this.years.Location = new System.Drawing.Point(224, 260);
+            this.years.Location = new System.Drawing.Point(224, 331);
             this.years.Name = "years";
             this.years.Size = new System.Drawing.Size(60, 24);
             this.years.TabIndex = 19;
             // 
             // days
             // 
-            this.days.Location = new System.Drawing.Point(482, 260);
+            this.days.Location = new System.Drawing.Point(482, 331);
             this.days.Maximum = new decimal(new int[] {
             30,
             0,
@@ -192,7 +192,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.label1.Location = new System.Drawing.Point(198, 260);
+            this.label1.Location = new System.Drawing.Point(198, 331);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(22, 25);
             this.label1.TabIndex = 21;
@@ -203,7 +203,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.label2.Location = new System.Drawing.Point(319, 260);
+            this.label2.Location = new System.Drawing.Point(319, 331);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(29, 25);
             this.label2.TabIndex = 22;
@@ -214,7 +214,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.label3.Location = new System.Drawing.Point(452, 260);
+            this.label3.Location = new System.Drawing.Point(452, 331);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(24, 25);
             this.label3.TabIndex = 23;
